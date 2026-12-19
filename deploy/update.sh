@@ -46,6 +46,8 @@ if [[ -z "$api_revision" ]] || ! git diff --quiet "$api_revision" "$revision" --
   printf '%s\n' "$revision" > "$store/api-version.next"
   mv "$store/api-version.next" "$store/api-version"
 fi
+python3 deploy/indexnow.py prepare "$store" "$build/dist"
 python3 deploy/activate.py "$build/dist"
 echo "Опубликована версия $revision"
 bash deploy/apply-nginx.sh || echo 'Настройки кэша nginx требуют проверки' >&2
+python3 deploy/indexnow.py send || echo "IndexNow: уведомление не доставлено. После проверки повторите python3 deploy/indexnow.py send до следующего выпуска." >&2

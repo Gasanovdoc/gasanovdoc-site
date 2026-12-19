@@ -15,7 +15,7 @@ import { directions } from '../../data/directions';
     <div class="cards">
       {directions.map((d) => (
         <a class="card" href={`/lechenie/${d.slug}/`}>
-          <h3>{d.title}</h3>
+          <h2>{d.title}</h2>
           <p>{d.conditions.map((c) => c.name).join(' · ')}</p>
         </a>
       ))}
