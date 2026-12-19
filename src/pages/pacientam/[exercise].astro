@@ -1,0 +1,116 @@
+---
+import Base from '../../layouts/Base.astro';
+import { annaReady } from '../../data/anna-media.js';
+
+export function getStaticPaths() {
+  return annaReady() ? [{ params: { exercise: 'gimnastika-dlya-spiny' } }] : [];
+}
+
+const title = 'Гимнастика для спины';
+const description = 'Пять видео с тренером Анной Варяновой. Как выполнять упражнения для мышц корпуса, с какой нагрузки начать и как её постепенно увеличивать.';
+const videos = [
+  { id: 'bird-dog', first: '1 подход по 5 раз на каждую сторону', later: '2 подхода по 8–10 раз на каждую сторону', name: 'Птица-собака', time: '0:37', cue: 'На четвереньках вытяните противоположные руку и ногу. Старайтесь держать таз ровно. Повторите на другую сторону.' },
+  { id: 'on-back', first: '1 подход по 5 раз на каждую сторону', later: '2 подхода по 8 раз на каждую сторону', name: 'Рука и нога лёжа на спине', time: '0:32', cue: 'Одной рукой придерживайте противоположное бедро. Вытяните свободную руку за голову, а ногу — вперёд. Сохраняйте контакт поясницы с ковриком.' },
+  { id: 'plank', first: '2 подхода по 10 секунд', later: '3 подхода по 20–30 секунд', name: 'Планка на предплечьях', time: '0:34', cue: 'Держите затылок, лопатки и таз на одной линии. Дышите ровно. Во второй части Анна показывает вариант с опорой на колени и ладони.' },
+  { id: 'side-plank', first: '1 подход по 5 подъёмов таза на каждом боку', later: '2 подхода по 8–10 подъёмов на каждом боку', name: 'Боковая планка на коленях', time: '0:27', cue: 'Локоть расположите под плечом. На выдохе поднимите таз, на вдохе плавно опустите. Сохраняйте корпус ровным. Повторите на другом боку.' },
+  { id: 'legs', first: '2 подхода по 5 секунд с согнутыми коленями', later: '3 подхода по 10 секунд', name: 'Удержание ног лёжа', time: '0:24', cue: 'Начните с согнутыми коленями, как в конце ролика. Следите, чтобы поясница оставалась на коврике. Выпрямлять ноги можно постепенно. Опускать их до угла 45° необязательно.' },
+];
+---
+<Base title={title} description={description}>
+<main id="top">
+  <header class="page-head"><div class="wrap">
+    <ol class="crumbs"><li><a href="/">Главная</a></li><li><a href="/pacientam/">Пациентам</a></li><li aria-current="page">Гимнастика для спины</li></ol>
+    <h1>{title}</h1>
+    <p class="lede">Пять коротких видео для занятий дома. Под каждым роликом вы найдёте подсказки по технике и два варианта нагрузки.</p>
+    <a class="btn btn-fill watch" href="#video">Смотреть упражнения</a>
+  </div></header>
+  <div class="wrap guide">
+    <section id="video" aria-labelledby="video-title">
+      <h2 id="video-title">Упражнения для мышц корпуса</h2>
+      <p class="coach">Показывает тренер <strong>Анна Варянова</strong></p>
+      <p class="intro">В каждом видео Анна показывает исходное положение, движение и дыхание. После операции или блокады сначала уточните у лечащего врача, какие из этих упражнений вам уже можно выполнять. Если боль усиливается, остановитесь.</p>
+      <p class="video-plan">Если поясница болит давно и сейчас нет обострения, выберите для начала два упражнения и попробуйте заниматься три раза в неделю. Между подходами отдыхайте от 30 до 60 секунд или дольше, пока не восстановится дыхание.</p>
+      <div class="video-guide">
+        <div class="player">
+          <video controls controlslist="nodownload" draggable="false" playsinline preload="none" poster="/media/anna/bird-dog.jpg?v=2" src="/media/anna/bird-dog.mp4?v=2" aria-label={videos[0].name} aria-describedby="video-cue video-load"></video>
+          <div aria-live="polite">
+            <h3 id="video-name">{videos[0].name}</h3>
+            <p id="video-cue">{videos[0].cue}</p>
+            <dl id="video-load">
+              <div><dt>Для начала</dt><dd id="video-start">{videos[0].first}</dd></div>
+              <div><dt>Когда станет легче</dt><dd id="video-later">{videos[0].later}</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="playlist" role="group" aria-label="Выберите упражнение">
+          {videos.map((v, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-src={'/media/anna/' + v.id + '.mp4?v=2'} data-cue={v.cue} data-start={v.first} data-later={v.later}>
+            <img src={'/media/anna/' + v.id + '.jpg?v=2'} width="900" height="506" alt="" loading="lazy" />
+            <span>{v.name}<small>{v.time}</small></span>
+          </button>)}
+        </div>
+      </div>
+      <p class="video-plan"><strong>Как прибавлять нагрузку.</strong> Если вы сохраняете технику, свободно дышите и на следующее утро боль не усилилась, добавьте один повтор или несколько секунд. Увеличивайте что-то одно за раз. Если поясница начинает прогибаться или приходится задерживать дыхание, закончите подход раньше.</p>
+    </section>
+    <p class="related"><a href="/pacientam/uhod-za-ranoy/">Как ухаживать за послеоперационной раной</a> · <a href="/lechenie/pozvonochnik/">Болезни и лечение позвоночника</a></p>
+    <aside class="cta-box">
+      <h2>Разберу вашу ситуацию</h2>
+      <div class="btns">
+        <a class="btn btn-fill" href="/#request">Оставить заявку</a>
+        <a class="btn btn-line" href="https://t.me/gasanov_doc">Написать в Telegram</a>
+        <a class="btn btn-line" href="https://clc.li/jmoBz">Написать в MAX</a>
+      </div>
+    </aside>
+  </div>
+</main>
+<script is:inline>
+  const workout = document.querySelector('#video');
+  const player = workout.querySelector('video');
+  for (const event of ['contextmenu', 'dragstart']) {
+    player.addEventListener(event, e => e.preventDefault());
+  }
+  const choices = workout.querySelectorAll('.playlist button');
+  for (const choice of choices) {
+    choice.addEventListener('click', () => {
+      if (choice.getAttribute('aria-pressed') !== 'true') {
+        for (const button of choices) button.setAttribute('aria-pressed', String(button === choice));
+        const name = choice.querySelector('span').firstChild.textContent;
+        player.pause();
+        player.poster = choice.querySelector('img').src;
+        player.src = choice.dataset.src;
+        player.setAttribute('aria-label', name);
+        workout.querySelector('#video-name').textContent = name;
+        workout.querySelector('#video-cue').textContent = choice.dataset.cue;
+        workout.querySelector('#video-start').textContent = choice.dataset.start;
+        workout.querySelector('#video-later').textContent = choice.dataset.later;
+      }
+      if (player.getBoundingClientRect().top < 70) player.scrollIntoView({block:'center'});
+      player.play().catch(() => player.focus());
+    });
+  }
+</script>
+</Base>
+<style>
+.watch{margin-top:1.4rem;height:auto;line-height:1.35;padding-block:.8rem;text-align:center}
+.guide{max-width:1020px}.guide section{padding-block:clamp(2.2rem,5vw,4rem) 1rem;scroll-margin-top:5rem}
+.guide h2{font-size:clamp(2.1rem,4vw,3.15rem)}.guide h3{font-size:clamp(1.6rem,2.5vw,2rem)}
+.intro{margin-top:.7rem;max-width:76ch}
+.related{padding:2rem 0 4rem}
+.coach { margin-top: .55rem; color: var(--soft); }
+.coach strong { color: var(--ivory); }
+.video-plan{margin-top:1rem;max-width:76ch}
+#video-load{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.05rem 0 .2rem;padding-block:.85rem;border-block:1px solid var(--rule)}
+#video-load dt{font-weight:700;font-size:.88rem;color:var(--gold);line-height:1.5}
+#video-load dd{margin:.25rem 0 0;line-height:1.45}
+@media(max-width:520px){#video-load{grid-template-columns:1fr;gap:.65rem}}
+.video-guide { display:grid; grid-template-columns: minmax(0,1.9fr) minmax(16rem,1fr); gap:1.5rem; margin-top:1.6rem; }
+.player video { -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; width:100%; display:block; object-fit:contain; aspect-ratio:16/9; border-radius:14px; background:#171512; }
+.player h3 { margin:.85rem 0 .4rem; }
+.playlist { display:flex; flex-direction:column; gap:.55rem; }
+.playlist button { display:grid; grid-template-columns: 35% 1fr; gap:.8rem; align-items:center; background:var(--panel); border:1px solid var(--rule); border-radius:12px; color:var(--ivory); padding:.55rem; cursor:pointer; font:600 .94rem/1.35 var(--sans); text-align:left; }
+.playlist button[aria-pressed=true],.playlist button:hover { border-color:var(--gold); background:var(--gold-soft); }
+.playlist img { width:100%; border-radius:7px; aspect-ratio:16/9; object-fit:cover; height:auto; }
+.playlist small { display:block; margin-top:.2rem; font-size:.8rem; color:var(--soft); }
+.guide .cta-box { margin-bottom:3rem; }
+@media(max-width:850px){.video-guide{grid-template-columns: minmax(0,1fr)}.playlist button{grid-template-columns:min(30%,8rem) 1fr}}
+@media print{.video-guide,.watch{display:none}}
+</style>
