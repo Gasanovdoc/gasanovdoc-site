@@ -27,7 +27,14 @@ const videos = [
   <div class="wrap guide">
     <section id="video" aria-labelledby="video-title">
       <h2 id="video-title">Упражнения для мышц корпуса</h2>
-      <p class="coach">Показывает тренер <strong>Анна Варянова</strong></p>
+      <details class="coach">
+        <summary>Показывает <strong>Анна Варянова</strong> · <span>О тренере и контакты</span></summary>
+        <p>Анна — тренер по оздоровительному фитнесу и реабилитации с 10-летним опытом. Совладелец студии фитнеса и реабилитации.</p>
+        <div class="coach-links">
+          <a href="tel:+79222223398">+7 (922) 222-33-98</a>
+          <a href="https://www.instagram.com/anna.varyanova/" target="_blank" rel="noopener noreferrer">Instagram @anna.varyanova</a>
+        </div>
+      </details>
       <p class="intro">В каждом видео Анна показывает исходное положение, движение и дыхание. После операции или блокады сначала уточните у лечащего врача, какие из этих упражнений вам уже можно выполнять. Если боль усиливается, остановитесь.</p>
       <p class="video-plan">Если поясница болит давно и сейчас нет обострения, выберите для начала два упражнения и попробуйте заниматься три раза в неделю. Между подходами отдыхайте от 30 до 60 секунд или дольше, пока не восстановится дыхание.</p>
       <div class="video-guide">
@@ -96,6 +103,11 @@ const videos = [
 .intro{margin-top:.7rem;max-width:76ch}
 .related{padding:2rem 0 4rem}
 .coach { margin-top: .55rem; color: var(--soft); }
+.coach summary { cursor: pointer; padding-block: .55rem; }
+.coach summary span, .coach-links a { color: var(--ivory); text-decoration: underline; text-underline-offset: .22em; }
+.coach p { max-width: 65ch; margin: .5rem 0; }
+.coach-links { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
+.coach-links a { display: inline-flex; align-items: center; min-height: 44px; }
 .coach strong { color: var(--ivory); }
 .video-plan{margin-top:1rem;max-width:76ch}
 #video-load{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.05rem 0 .2rem;padding-block:.85rem;border-block:1px solid var(--rule)}
