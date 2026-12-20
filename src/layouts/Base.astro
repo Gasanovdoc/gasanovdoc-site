@@ -126,7 +126,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   function outside(e){if(!n.hidden&&!e.target.closest('.top'))set(false)}
   document.addEventListener('touchstart',outside,{passive:true});
   document.addEventListener('mousedown',outside);
-  addEventListener('scroll',function(){if(!n.hidden&&scrollY>n.offsetHeight+120)set(false)},{passive:true});
 })();
 </script>
 <slot />
