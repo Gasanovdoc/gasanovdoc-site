@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import { annaReady } from '../data/anna-media.js';
+import { orthoses } from '../data/orthoses';
 import '../styles/pages.css';
 import { site } from '../data/site';
 import { directions } from '../data/directions';
@@ -81,15 +83,21 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
               {directions.map((d) => <li><a href={`/lechenie/${d.slug}/`} aria-current={path.startsWith(`/lechenie/${d.slug}/`) ? 'page' : undefined}>{d.title}</a></li>)}
             </ul>
           </details>
-          <details class="mnav-group" open={path.startsWith('/pacientam/') ? true : undefined}>
-            <summary>Пациентам</summary>
-            <ul class="mnav-sub">
-              <li><a href="/pacientam/analizy-dlya-gospitalizacii/" aria-current={path.startsWith('/pacientam/analizy') ? 'page' : undefined}>Анализы для госпитализации</a></li>
-              <li><a href="/pacientam/uhod-za-ranoy/" aria-current={path.startsWith('/pacientam/uhod') ? 'page' : undefined}>Как ухаживать за раной</a></li>
-              <li><a href="/pacientam/#ortezy">Подбор ортеза</a></li>
-              <li><a href="https://t.me/gasanovDOC/28" target="_blank" rel="noopener">Упражнения для кистей</a></li>
-            </ul>
-          </details>
+          <div class="patients-row">
+            <a href="/pacientam/" aria-current={path === '/pacientam/' ? 'page' : undefined}>Пациентам</a>
+            <details class="mnav-group" open={path.startsWith('/pacientam/') ? true : undefined}>
+              <summary aria-label="Материалы для пациентов"></summary>
+              <ul class="mnav-sub">
+                <li><a href="/pacientam/analizy-dlya-gospitalizacii/" aria-current={path.startsWith('/pacientam/analizy') ? 'page' : undefined}>Анализы для госпитализации</a></li>
+                <li><a href="/pacientam/uhod-za-ranoy/" aria-current={path.startsWith('/pacientam/uhod') ? 'page' : undefined}>Как ухаживать за раной</a></li>
+                {annaReady() && <li><a href="/pacientam/gimnastika-dlya-spiny/" aria-current={path.startsWith('/pacientam/gimnastika') ? 'page' : undefined}>Гимнастика для спины</a></li>}
+                {orthoses.map(guide => (
+                  <li><a href={'/pacientam/ortezy/' + guide.slug + '/'} aria-current={path === '/pacientam/ortezy/' + guide.slug + '/' ? 'page' : undefined}>{guide.title}</a></li>
+                ))}
+                <li><a href="https://t.me/gasanovDOC/28" target="_blank" rel="noopener">Упражнения для кистей ↗</a></li>
+              </ul>
+            </details>
+          </div>
           <ul class="mnav-main">
             <li><a href="/#results">Результаты</a></li>
             <li><a href="/obo-mne/">Обо мне</a></li>

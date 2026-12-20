@@ -397,3 +397,10 @@ html[data-theme="light"] .nerve-fig{--nv-bone:#e9dcc8;--nv-lig:#a58c6c;--nv-tend
 .nerve-fig .num text{fill:#fff;font-size:14px;font-weight:700;text-anchor:middle}
 .nerve-fig .t.strong{fill:var(--ivory);font-weight:600}
 .photo-fig.narrow img{max-width:420px}
+
+/* Название открывает раздел, стрелка раскрывает памятки. */
+.mnav .patients-row{position:relative}
+.mnav .patients-row>a{position:absolute;left:0;top:0;width:calc(100% - 54px);height:54px;display:flex;align-items:center;font:600 1.45rem var(--serif);z-index:1}
+.patients-row .mnav-group summary{width:52px;margin-left:auto;justify-content:center;min-height:54px}
+.patients-row .mnav-group summary::after{margin:0}
+.patients-row .mnav-sub a{padding-block:11px}
