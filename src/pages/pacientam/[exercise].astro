@@ -22,7 +22,6 @@ const videos = [
     <ol class="crumbs"><li><a href="/">Главная</a></li><li><a href="/pacientam/">Пациентам</a></li><li aria-current="page">Гимнастика для спины</li></ol>
     <h1>{title}</h1>
     <p class="lede">Пять коротких видео для занятий дома. Под каждым роликом вы найдёте подсказки по технике и два варианта нагрузки.</p>
-    <a class="btn btn-fill watch" href="#video">Смотреть упражнения</a>
   </div></header>
   <div class="wrap guide">
     <section id="video" aria-labelledby="video-title">
@@ -35,8 +34,6 @@ const videos = [
         <a href="tel:+79222223398">+7 (922) 222-33-98</a>
         <a href="https://www.instagram.com/anna.varyanova/" target="_blank" rel="noopener noreferrer">Instagram @anna.varyanova</a>
       </div>
-      <p class="intro">В каждом видео Анна показывает исходное положение, движение и дыхание. После операции или блокады сначала уточните у лечащего врача, какие из этих упражнений вам уже можно выполнять. Если боль усиливается, остановитесь.</p>
-      <p class="video-plan">Если поясница болит давно и сейчас нет обострения, выберите для начала два упражнения и попробуйте заниматься три раза в неделю. Между подходами отдыхайте от 30 до 60 секунд или дольше, пока не восстановится дыхание.</p>
       <div class="video-guide">
         <div class="player">
           <video controls controlslist="nodownload" draggable="false" playsinline preload="none" poster="/media/anna/bird-dog.jpg?v=2" src="/media/anna/bird-dog.mp4?v=2" aria-label={videos[0].name} aria-describedby="video-cue video-load"></video>
@@ -97,10 +94,8 @@ const videos = [
 </script>
 </Base>
 <style>
-.watch{margin-top:1.4rem;height:auto;line-height:1.35;padding-block:.8rem;text-align:center}
 .guide{max-width:1020px}.guide section{padding-block:clamp(2.2rem,5vw,4rem) 1rem;scroll-margin-top:5rem}
 .guide h2{font-size:clamp(2.1rem,4vw,3.15rem)}.guide h3{font-size:clamp(1.6rem,2.5vw,2rem)}
-.intro{margin-top:.7rem;max-width:76ch}
 .related{padding:2rem 0 4rem}
 .coach { margin-top: .55rem; color: var(--soft); }
 .coach summary { cursor: pointer; padding-block: .55rem; }
@@ -124,5 +119,5 @@ const videos = [
 .playlist small { display:block; margin-top:.2rem; font-size:.8rem; color:var(--soft); }
 .guide .cta-box { margin-bottom:3rem; }
 @media(max-width:850px){.video-guide{grid-template-columns: minmax(0,1fr)}.playlist button{grid-template-columns:min(30%,8rem) 1fr}}
-@media print{.video-guide,.watch{display:none}}
+@media print{.video-guide{display:none}}
 </style>
