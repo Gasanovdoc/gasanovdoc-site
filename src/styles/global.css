@@ -46,7 +46,8 @@ section{padding-block:clamp(72px,9vw,120px)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ground)}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--ground) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
 .top .wrap{display:flex;align-items:center;gap:32px;min-height:76px}
-.mark{margin-right:auto;text-decoration:none;color:var(--ivory);font-family:var(--serif);font-weight:700;font-size:1.5rem;line-height:1}
+.mark{display:flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;color:var(--ivory);font-family:var(--serif);font-weight:700;font-size:1.5rem;line-height:1}
+.mark img{display:block;flex:none}
 .mark small{display:block;font:500 .74rem/1.6 var(--sans);color:var(--quiet)}
 .menu{display:flex;gap:28px}
 .menu a{color:var(--soft);text-decoration:none;font-size:.95rem;transition:color .15s}
@@ -55,8 +56,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .lang a{color:var(--quiet);text-decoration:none;padding:6px 8px;border-radius:6px}
 .lang a[aria-current]{color:var(--ivory);background:var(--panel-2)}
 .top .btn{min-height:44px;padding:0 22px;font-size:.92rem}
+@media (min-width:1001px) and (max-width:1140px){
+  .top>.wrap{gap:16px}
+  .menu{gap:18px}
+}
 @media (max-width:1000px){.menu{display:none}}
-@media (max-width:520px){.top .wrap{gap:8px}.mark{font-size:1.25rem}.lang a{padding:5px 5px}.lang a:not([aria-current]){color:var(--soft)}.lang a[aria-current]{display:none}.theme-btn{width:36px;height:36px}.top .btn{padding:0 14px;font-size:.85rem}}
+@media (max-width:520px){.top .wrap{gap:8px}.mark{gap:8px;font-size:1.25rem}.mark img{width:38px;height:38px}.lang a{padding:5px 5px}.lang a:not([aria-current]){color:var(--soft)}.lang a[aria-current]{display:none}.theme-btn{width:36px;height:36px}.top .btn{padding:0 14px;font-size:.85rem}}
+
+@media (max-width:389px){
+  .top>.wrap{padding-inline:12px;gap:6px}
+  .mark{gap:6px;font-size:clamp(1rem,5vw,1.1875rem)}
+  .mark img{width:34px;height:34px}
+  .top .btn{padding-inline:10px}
+}
 
 /* hero */
 .hero{position:relative;padding:0;overflow:hidden;border-bottom:1px solid var(--rule)}
