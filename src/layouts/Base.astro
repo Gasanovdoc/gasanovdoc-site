@@ -38,7 +38,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   {hasPair && <link rel="alternate" hreflang="x-default" href={new URL(ruPath, Astro.site)} />}
   <meta name="theme-color" content="#0f0e0c">
   <script is:inline>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.dataset.theme=t;}catch(e){}})()</script>
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16 24x24 32x32 48x48 64x64 256x256">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="120x120">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   {site.yandexVerification && <meta name="yandex-verification" content={site.yandexVerification} />}
   {site.googleVerification && <meta name="google-site-verification" content={site.googleVerification} />}
   {jsonld && <script type="application/ld+json" set:html={jsonld} />}
@@ -46,7 +49,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="mark" href={home}>{t.name}<small>{t.role}</small></a>
+    <a class="mark" href={home}>
+      <img src="/media/gt-logo.svg" width="46" height="46" alt="">
+      <span>{t.name}<small>{t.role}</small></span>
+    </a>
     <nav class="menu" aria-label={t.nav}>
       <a href={en ? '/en/#directions' : '/lechenie/'} aria-current={path.startsWith('/lechenie/') ? 'page' : undefined}>{t.dir}</a>
       {!en && <a href="/pacientam/" aria-current={path.startsWith('/pacientam/') ? 'page' : undefined}>Пациентам</a>}
