@@ -5,7 +5,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import nodemailer from 'nodemailer';
+import { createNotifier } from './mail.mjs';
 
 const env = process.env;
 const PORT = Number(env.PORT || 3001);
@@ -18,12 +18,7 @@ const LIMITS = { name: 100, contact: 200, phone: 40, link: 500, text: 2000 };
 
 fs.mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 });
 
-const mailer = env.SMTP_PASS
-  ? nodemailer.createTransport({
-      host: env.SMTP_HOST || 'smtp.yandex.ru', port: Number(env.SMTP_PORT || 465), secure: true,
-      auth: { user: env.SMTP_USER, pass: env.SMTP_PASS },
-    })
-  : nodemailer.createTransport({ jsonTransport: true }); // режим проверки без отправки
+const mail = createNotifier({ dir: DATA_DIR, file: FILE, compose: composeMail });
 
 // --- простая защита от спама: не больше 5 заявок с одного адреса за 10 минут
 const hits = new Map();
@@ -71,7 +66,7 @@ function validate(body) {
 
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-async function sendMail(rec) {
+function composeMail(rec) {
   const rows = [
     ['Имя', rec.name], ['Почта / Telegram', rec.contact], ['Телефон', rec.phone],
     ['Ссылка на снимки', rec.link], ['Что беспокоит', rec.text], ['Язык сайта', rec.lang],
@@ -81,12 +76,12 @@ async function sendMail(rec) {
   const html = '<table cellpadding="6" style="font:14px/1.5 Arial,sans-serif;border-collapse:collapse">' +
     rows.map(([k, v]) => `<tr><td style="color:#777;vertical-align:top">${k}</td><td>${esc(v || '—').replace(/\n/g, '<br>')}</td></tr>`).join('') +
     `</table><p style="font:12px Arial;color:#999">Согласие на обработку ПДн: дано (версия ${rec.consent_version})</p>`;
-  await mailer.sendMail({
+  return {
     from: `"Сайт gasanovdoc.ru" <${env.SMTP_USER || 'site@gasanovdoc.ru'}>`,
     to: env.MAIL_TO || env.SMTP_USER,
     subject: `Заявка №${rec.id} с сайта`,
     text, html,
-  });
+  };
 }
 
 async function signalTelegram(id) {
@@ -141,12 +136,15 @@ export const server = http.createServer((req, res) => {
       return reply(res, 500, { ok: false });
     }
     reply(res, 200, { ok: true, id: rec.id });
-    // письмо и сигнал — после ответа, чтобы посетитель не ждал; ошибки только в журнал
-    sendMail(rec).catch((e) => console.error(`mail #${rec.id} failed:`, e.message));
+    // Письмо и сигнал не задерживают ответ посетителю.
+    void mail.notify(rec);
     signalTelegram(rec.id).catch((e) => console.error(`telegram #${rec.id} failed:`, e.message));
   });
 });
 
 if (process.argv[1] && import.meta.url === new URL('file://' + process.argv[1]).href) {
-  server.listen(PORT, HOST, () => console.log(`gasanovdoc-api: http://${HOST}:${PORT}`));
+  server.listen(PORT, HOST, () => {
+    console.log(`gasanovdoc-api: http://${HOST}:${PORT}`);
+    mail.resume();
+  });
 }
